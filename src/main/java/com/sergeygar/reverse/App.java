@@ -1,5 +1,7 @@
 package com.sergeygar.reverse;
 
+import com.sergeygar.reverse.modifier.StringModifier;
+
 public class App {
 
     public static void main( String[] args )
