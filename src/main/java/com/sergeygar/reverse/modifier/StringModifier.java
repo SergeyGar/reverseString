@@ -1,11 +1,12 @@
-package com.sergeygar.reverse;
+package com.sergeygar.reverse.modifier;
 
 
 public final class StringModifier {
 
     public static String reverseString(String input) {
-        if (input.isEmpty())
-            return input;
+        if (input == null || input.isEmpty()) {
+            return "";
+        }
         char[] resultArr = input.toCharArray();
         int left = 0, right = resultArr.length - 1;
         while (left < right) {
@@ -18,12 +19,11 @@ public final class StringModifier {
                 continue;
             }
             char temp = resultArr[left];
-            if (Character.isLetter(temp)) {
-                resultArr[left] = resultArr[right];
-                resultArr[right] = temp;
-                ++left;
-                --right;
-            }
+            resultArr[left] = resultArr[right];
+            resultArr[right] = temp;
+            ++left;
+            --right;
+
         }
         return new String(resultArr);
     }
